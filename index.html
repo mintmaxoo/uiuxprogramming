@@ -25,6 +25,10 @@
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="책들 맨 위로">책들</a>
 
+      <a class="sidebar-cta" href="#start">
+        <span aria-hidden="true">＋</span> 새 책 추가하기
+      </a>
+
       <button id="menu-toggle" class="menu-toggle" type="button"
         aria-controls="main-nav" aria-expanded="false">
         메뉴 열기
@@ -55,9 +59,9 @@
         <div class="about-text">
           <h3>편안한 병행독서 기록 도우미</h3>
           <p>그날그날의 흩어진 기록을 한 곳에서 모아 볼 수 있습니다.</p>
-        </div>      
-        <img class="service-image" src="./assets/images/service.png" 
-          alt="여러 책의 메모를 시간의 흐름대로 기록하는 화면과 책별로 분류되는 서비스의 개요 이미지">        
+        </div>
+        <img class="service-image" src="./assets/images/service.png"
+          alt="여러 책의 메모를 시간의 흐름대로 기록하는 화면과 책별로 분류되는 서비스의 개요 이미지">
       </div>
     </section>
 
@@ -65,8 +69,8 @@
       <h2>주요 기능</h2>
 
       <div class="tabs" role="tablist" aria-label="기능 선택">
-        <button 
-          id="tab-reading" 
+        <button
+          id="tab-reading"
           class="tab is-active"
           type="button"
           role="tab"
@@ -76,8 +80,8 @@
           읽을 책 목록
         </button>
 
-        <button 
-          id="tab-memo" 
+        <button
+          id="tab-memo"
           class="tab"
           type="button"
           role="tab"
@@ -87,8 +91,8 @@
           메모 남기기
         </button>
 
-        <button 
-          id="tab-archive" 
+        <button
+          id="tab-archive"
           class="tab"
           type="button"
           role="tab"
@@ -128,14 +132,14 @@
         <p>다 읽거나 중단한 책의 메모를 책별로 모아봅니다.</p>
       </div>
     </section>
-    
+
     <section id="steps" class="content-section">
       <h2>이용 방법</h2>
       <ol class="steps-list">
         <li>읽는 중 책을 추가합니다.</li>
         <li>책을 선택해 채팅하듯 가벼운 메모를 남깁니다.</li>
         <li>다 읽은 책의 기록을 메일로 받아 봅니다.</li>
-      </ol>    
+      </ol>
     </section>
 
     <section id="start">
@@ -150,7 +154,7 @@
           <p id="agreeMessage" aria-live="polite">
             이용 방법 확인 후 책 추가를 시작할 수 있습니다.
           </p>
-          <button id="startButton" type="button" disabled>
+          <button id="startButton" class="button button-primary" type="button" disabled>
             책 추가 시작하기
           </button>
         </article>
@@ -163,11 +167,11 @@
           <li class="progress_item">2 · 상태</li>
           <li class="progress_item">3 · 확인</li>
         </ol>
-  
+
         <form id="book-form" class="book-form" novalidate aria-busy="false">
           <section class="step" data-step="1" hidden>
             <h3>책 정보를 입력해 주세요.</h3>
-  
+
             <div class="field" id="title-field">
               <label for="book-title">책 제목 <span class="required">필수</span></label>
               <input
@@ -185,29 +189,30 @@
               </div>
               <p id="title-error" class="error-message" role="alert"></p>
             </div>
-  
-            <button id="title-next" type="button">독서 상태 선택하기</button>
+
+            <button id="title-next" class="button button-primary" type="button">독서 상태 선택하기</button>
           </section>
-  
+
           <section class="step" data-step="2" hidden>
             <h3>독서 상태를 선택해 주세요.</h3>
-  
+
             <fieldset class="field" aria-describedby="unit-help">
               <legend>기본 기록 단위</legend>
               <p id="unit-help" class="field-help">
                 앞으로 이 책에 메모를 남길 때, 책갈피 기록 단위를 설정합니다.
               </p>
-              <div class="unit-group">
-                <label>
-                  <input type="radio" name="record-unit" value="page" checked> 페이지
+              <div class="choice-group">
+                <label class="choice-card">
+                  <input type="radio" name="record-unit" value="page" checked>
+                  <span><strong>페이지</strong><small>읽은 쪽수를 기록해요.</small></span>
                 </label>
-                <label>
-                  <input type="radio" name="record-unit" value="percent"> 퍼센트
+                <label class="choice-card">
+                  <input type="radio" name="record-unit" value="percent">
+                  <span><strong>퍼센트</strong><small>읽은 비율(0~100%)을 기록해요.</small></span>
                 </label>
               </div>
-              <p id="unit-desc" class="field-help" role="status" aria-live="polite">읽은 쪽수를 기록해요.</p>
             </fieldset>
-  
+
             <label class="checkbox-label">
               <input
                 type="checkbox"
@@ -219,7 +224,7 @@
               >
               이미 읽고 있는 책이에요.
             </label>
-  
+
             <div id="reading-details" hidden>
               <div class="field" id="date-field">
                 <label for="start-date">읽기 시작한 날짜 <span class="optional">선택</span></label>
@@ -236,13 +241,13 @@
                 <p id="date-error" class="error-message" role="alert"></p>
               </div>
             </div>
-  
+
             <div class="step-actions">
-              <button id="option-prev" type="button">이전</button>
-              <button id="option-next" type="button">내용 확인하기</button>
+              <button id="option-prev" class="button button-secondary" type="button">이전</button>
+              <button id="option-next" class="button button-primary" type="button">내용 확인하기</button>
             </div>
           </section>
-  
+
           <section class="step" data-step="3" hidden>
             <h3>입력한 내용을 확인해 주세요.</h3>
             <div class="summary-list">
@@ -253,27 +258,27 @@
             </div>
             <p id="submit-status" class="submit-status" role="status" aria-live="polite"></p>
             <div class="step-actions">
-              <button id="summary-prev" type="button">수정하기</button>
-              <button id="finish-button" type="submit">책 추가 완료</button>
+              <button id="summary-prev" class="button button-secondary" type="button">수정하기</button>
+              <button id="finish-button" class="button button-primary" type="submit">책 추가 완료</button>
             </div>
           </section>
-  
+
           <section class="step complete-step" data-step="4" hidden>
             <h3>책 추가가 완료되었습니다!</h3>
             <p id="complete-message">새로운 책이 아래 내 책장에 담겼습니다. 책장에서 확인하거나 다른 책을 더 추가해 보세요.</p>
             <div class="step-actions">
-              <button id="go-shelf-button" type="button">책장으로 가기</button>
-              <button id="restart-button" type="button">다른 책 추가하기</button>
+              <button id="go-shelf-button" class="button button-primary" type="button">책장으로 가기</button>
+              <button id="restart-button" class="button button-secondary" type="button">다른 책 추가하기</button>
             </div>
           </section>
         </form>
       </section>
     </section>
-    
+
     <section id="book-shelf" class="content-section">
       <div class="shelf-header">
         <h2>내 책장</h2>
-        <p id="shelf-guide" hidden>추가된 책을 클릭해 정보를 확인할 수 있습니다.</p>
+        <p id="shelf-guide" hidden>추가된 책을 클릭해 정보를 확인하고, 상태를 바꿀 수 있습니다.</p>
       </div>
 
       <div id="shelf-filters" class="shelf-filters" role="group" aria-label="독서 상태별 보기" hidden>
@@ -287,7 +292,7 @@
       <div id="bookListEmpty" class="empty-state">
         <h3>책장에 담긴 책이 없어요.</h3>
         <p>위에서 새로운 책을 추가해 보세요.</p>
-        <a class="empty-action" href="#start">책 추가하러 가기</a>
+        <a class="button button-primary" href="#start">책 추가하러 가기</a>
       </div>
       <ul id="bookCards" class="book-cards"></ul>
     </section>
@@ -295,12 +300,25 @@
     <dialog id="bookDetailDialog" class="detail-dialog" aria-labelledby="detailTitle">
       <h3 id="detailTitle"></h3>
       <div class="detail-list">
-        <div><span>독서 상태</span><span id="detailStatus" class="status-pill"></span></div>
+        <fieldset class="detail-status">
+          <legend>독서 상태</legend>
+          <div class="choice-group">
+            <label class="choice-card">
+              <input type="radio" name="detail-status" value="읽는 중">
+              <span><strong>읽는 중</strong><small>지금 읽으며 메모를 남겨요.</small></span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="detail-status" value="읽을 예정">
+              <span><strong>읽을 예정</strong><small>메모할 때 선택할 수 없어요.</small></span>
+            </label>
+          </div>
+        </fieldset>
         <div><span>기본 단위</span><strong id="detailUnit"></strong></div>
         <div><span>읽기 시작한 날</span><strong id="detailStartDate"></strong></div>
       </div>
+      <p id="detailMessage" class="detail-message" role="status" aria-live="polite"></p>
       <div class="dialog-actions">
-        <button id="detailCloseButton" type="button" aria-label="책 정보 닫기">닫기</button>
+        <button id="detailCloseButton" class="button button-primary" type="button" aria-label="책 정보 닫기">닫기</button>
       </div>
     </dialog>
 
@@ -311,14 +329,14 @@
           <input type="email" id="email" name="email"
             placeholder="name@example.com">
         </label>
-        <button id="subscribeButton" class="primary-button" type="submit">기록 묶음 신청</button>
+        <button id="subscribeButton" class="button button-primary" type="submit">기록 묶음 신청</button>
       </form>
       <p id="subscribeMessage" aria-live="polite">
         이메일을 입력한 뒤 신청해 주세요.
       </p>
     </section>
   </main>
-  
+
   <footer class="site-footer">
     <small>© 2026 병행독서 기록 메모</small>
   </footer>

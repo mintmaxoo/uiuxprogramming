@@ -117,7 +117,7 @@ startButton.addEventListener("click", () => {
 const tabs = document.querySelectorAll(".tab");
 const panels = document.querySelectorAll(".panel");
 
-function resetTabsAndPanels() { 
+function resetTabsAndPanels() {
     tabs.forEach(function (tab) {
         tab.classList.remove("is-active");
         tab.setAttribute("aria-selected", "false");
@@ -128,7 +128,7 @@ function resetTabsAndPanels() {
     });
 }
 
-function activateTab(clickedTab) { 
+function activateTab(clickedTab) {
     const targetSelector = clickedTab.dataset.target;
     const targetPanel = document.querySelector(targetSelector);
 
@@ -139,7 +139,7 @@ function activateTab(clickedTab) {
     targetPanel.hidden = false;
 }
 
-function handleTabClick(event) { 
+function handleTabClick(event) {
     resetTabsAndPanels();
     activateTab(event.currentTarget);
 }
@@ -162,12 +162,6 @@ const optionNext = document.querySelector("#option-next");
 const summaryPrev = document.querySelector("#summary-prev");
 const finishButton = document.querySelector("#finish-button");
 const restartButton = document.querySelector("#restart-button");
-const unitRadios = document.querySelectorAll('input[name="record-unit"]');
-const unitDescription = document.querySelector("#unit-desc");
-const unitDescriptions = {
-    page: "읽은 쪽수를 기록해요.",
-    percent: "읽은 비율(0~100%)을 기록해요."
-};
 const summaryTitle = document.querySelector("#summary-title");
 const summaryStatus = document.querySelector("#summary-status");
 const summaryUnit = document.querySelector("#summary-unit");
@@ -206,15 +200,6 @@ function showStep(index, moveFocus) {
     heading.focus({ preventScroll: true });
 }
 
-function updateUnitDescription() {
-    const selected = document.querySelector('input[name="record-unit"]:checked');
-    unitDescription.textContent = unitDescriptions[selected.value];
-}
-
-unitRadios.forEach((radio) => {
-    radio.addEventListener("change", updateUnitDescription);
-});
-
 function startAddFlow() {
     bookFlow.hidden = false;
     resetBookForm();
@@ -231,9 +216,9 @@ function setFieldError(field, input, errorElement, message) {
 
     if (field === titleField) {
         if (message.includes("이미")) {
-            titleHelp.textContent = "다른 책이라면 저자나 출판사를 덧붙여 구분해 주세요."; 
+            titleHelp.textContent = "다른 책이라면 저자나 출판사를 덧붙여 구분해 주세요.";
         } else {
-            titleHelp.textContent = titleHelpText; 
+            titleHelp.textContent = titleHelpText;
         }
     }
 }
@@ -474,7 +459,6 @@ bookForm.addEventListener("submit", async (event) => {
 
 function resetBookForm() {
     bookForm.reset();
-    updateUnitDescription();
 
     bookData.title = "";
     bookData.unit = "page";
@@ -501,7 +485,9 @@ const bookCards = document.querySelector("#bookCards");
 const goShelfButton = document.querySelector("#go-shelf-button");
 const bookDetailDialog = document.querySelector("#bookDetailDialog");
 const detailTitle = document.querySelector("#detailTitle");
-const detailStatus = document.querySelector("#detailStatus");
+const detailStatusRadios = document.querySelectorAll('input[name="detail-status"]');
+const detailMessage = document.querySelector("#detailMessage");
+let detailBook = null;
 const detailUnit = document.querySelector("#detailUnit");
 const detailStartDate = document.querySelector("#detailStartDate");
 const detailCloseButton = document.querySelector("#detailCloseButton");
@@ -517,6 +503,13 @@ const emptyDescription = bookListEmpty.querySelector("p");
 const emptyAction = bookListEmpty.querySelector("a");
 
 const storageKey = "books-shelf-v1";
+
+function createText(tag, className, content) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = content;
+    return element;
+}
 
 function loadBooks() {
     try {
@@ -555,14 +548,47 @@ function setStatusPill(element, status) {
 }
 
 function openBookDetail(book) {
+    detailBook = book;
     detailTitle.textContent = book.title;
-    setStatusPill(detailStatus, book.status);
+    detailStatusRadios.forEach((radio) => {
+        radio.checked = radio.value === book.status;
+    });
     detailUnit.textContent = book.unit === "page" ? "페이지" : "퍼센트";
     detailStartDate.textContent = formatStartDate(book.startDate);
+    detailMessage.textContent = "";
     bookDetailDialog.showModal();
 }
 
+function changeBookStatus(newStatus) {
+    if (!detailBook || detailBook.status === newStatus) return;
+
+    detailBook.status = newStatus;
+    detailBook.startDate = newStatus === "읽는 중"
+        ? detailBook.startDate || getTodayString()
+        : "";
+
+    saveBooks();
+    detailStartDate.textContent = formatStartDate(detailBook.startDate);
+    renderBookShelf();
+
+    detailMessage.textContent = "‘" + detailBook.title + "’ 책을 " + newStatus + "으로 바꿨어요.";
+
+    const visibleCount = getVisibleBooks().length;
+    const filterName = currentFilter === "all" ? "전체" : currentFilter;
+    shelfStatus.textContent = visibleCount > 0
+        ? filterName + " 책 " + visibleCount + "권이 표시됩니다."
+        : filterName + " 책이 없습니다. 다른 상태를 선택해 보세요.";
+}
+
+detailStatusRadios.forEach((radio) => {
+    radio.addEventListener("change", () => changeBookStatus(radio.value));
+});
+
 detailCloseButton.addEventListener("click", () => bookDetailDialog.close());
+
+bookDetailDialog.addEventListener("close", () => {
+    detailBook = null;
+});
 
 goShelfButton.addEventListener("click", () => goToSection("#book-shelf"));
 
@@ -571,13 +597,10 @@ function createBookCard(book) {
     const cardButton = document.createElement("button");
     cardButton.type = "button";
     cardButton.className = "book-card-button";
+    cardButton.setAttribute("aria-label", book.title + ", " + book.status + ". 정보 보기");
 
-    const title = document.createElement("h3");
-    title.textContent = book.title;
-    
-    const pill = document.createElement("span");
-    pill.className = "status-pill";
-
+    const title = createText("span", "book-title", book.title);
+    const pill = createText("span", "status-pill", "");
     setStatusPill(pill, book.status);
 
     cardButton.append(title, pill);
@@ -690,13 +713,13 @@ function updateCurrentNav() {
         link.classList.toggle("is-current", current);
 
         if (current) {
-            link.setAttribute("aria-current", "page");
+            link.setAttribute("aria-current", "location");
         } else {
             link.removeAttribute("aria-current");
         }
     });
 
-    const currentLink = document.querySelector('.main-nav a[aria-current="page"]');
+    const currentLink = document.querySelector('.main-nav a[aria-current="location"]');
     const pageName = currentLink && currentHash ? currentLink.textContent.trim() : "홈";
     document.title = pageName + " | " + serviceName;
 }
