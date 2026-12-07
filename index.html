@@ -163,11 +163,20 @@
       <section id="book-flow" class="book-flow" hidden>
         <h2>책 추가하기</h2>
         <ol class="progress" aria-label="책 추가 진행 단계">
-          <li class="progress_item">1 · 정보</li>
-          <li class="progress_item">2 · 상태</li>
-          <li class="progress_item">3 · 확인</li>
+          <li class="progress_item">
+            <span class="progress_dot">1</span>
+            <span class="progress_name">정보</span>
+          </li>
+          <li class="progress_item">
+            <span class="progress_dot">2</span>
+            <span class="progress_name">상태</span>
+          </li>
+          <li class="progress_item">
+            <span class="progress_dot">3</span>
+            <span class="progress_name">확인</span>
+          </li>
         </ol>
-
+        
         <div class="draft-notice">
           <p id="draft-status" role="status" aria-live="polite"></p>
           <button id="draft-discard" class="button button-secondary"

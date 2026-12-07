@@ -189,6 +189,7 @@ function showStep(index, moveFocus) {
     flowSteps.forEach((step, i) => { step.hidden = i !== index; });
     progressItems.forEach((item, i) => {
         item.classList.toggle("is-active", i === index);
+        item.classList.toggle("is-done", i < index);
         if (i === index) item.setAttribute("aria-current", "step");
         else item.removeAttribute("aria-current");
     });
@@ -776,7 +777,7 @@ function restoreDraft() {
     if (step === 2) updateSummary();
     showStep(step);
     draftStatus.textContent =
-        "작성 내용을 불러왔어요. " + (step + 1) + "단계부터 이어서 작성하세요.";
+        "작성 내용을 불러왔어요. 현재 단계부터 이어서 작성하세요.";
     draftDiscard.hidden = false;
     return true;
 }

@@ -366,6 +366,7 @@ input:focus {
 
 .draft-notice {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin: 0 0 24px;
@@ -390,26 +391,93 @@ input:focus {
   padding: 0;
   border: 0;
 }
-@media (max-width: 768px) {
-  .draft-notice { flex-wrap: wrap; }
-}
 
 .book-flow .progress {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
-  margin-top: 0;
+  gap: 0;
+  margin: 0 0 28px;
   padding: 0;
   list-style: none;
   color: var(--ink-soft);
-  font-size: 0.9rem;
 }
 
-.book-flow .progress_item.is-active,
-.book-flow .progress_item[aria-current="step"] {
-  color: var(--leather);
-  font-weight: 800;
+.book-flow .progress_item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.book-flow .progress_item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  border-top: 2px dashed var(--line);
+}
+
+.book-flow .progress_item.is-done:not(:last-child)::after {
+  border-top-style: solid;
+  border-color: var(--leather);
+}
+
+.book-flow .progress_dot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-color: var(--sand);
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.book-flow .progress_item.is-active .progress_dot,
+.book-flow .progress_item[aria-current="step"] .progress_dot {
+  background-color: var(--leather);
+  color: #ffffff;
+}
+
+.book-flow .progress_item.is-done .progress_dot {
+  background-color: var(--sand);
+  color: transparent;
+}
+
+.book-flow .progress_item.is-done .progress_dot::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.book-flow .progress_name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.book-flow .progress_item.is-active .progress_name,
+.book-flow .progress_item[aria-current="step"] .progress_name {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body.dark .book-flow .progress_item.is-active .progress_dot,
+body.dark .book-flow .progress_item[aria-current="step"] .progress_dot {
+  color: #171412;
 }
 
 .book-flow .error-message {
@@ -1183,6 +1251,7 @@ body.dark .field.is-valid input {
   }
 
   .book-cards { grid-template-columns: 1fr; }
+  .draft-notice { flex-wrap: wrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
