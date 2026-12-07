@@ -361,7 +361,38 @@ input:focus {
 
 .book-flow[hidden],
 .book-flow .step[hidden],
-.book-flow fieldset[hidden] { display: none; }
+.book-flow fieldset[hidden],
+.book-flow .draft-notice [hidden] { display: none; }
+
+.draft-notice {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-soft);
+}
+.draft-notice p { margin: 0; }
+
+.draft-notice .button-secondary {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+}
+
+.draft-notice .button-secondary:hover {
+  background-color: var(--line);
+}
+
+.draft-notice:has(p:empty) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 768px) {
+  .draft-notice { flex-wrap: wrap; }
+}
 
 .book-flow .progress {
   display: flex;

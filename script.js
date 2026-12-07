@@ -91,7 +91,7 @@ function applyAgreedState() {
     if (!hasAgreed) return;
 
     bookFlow.hidden = false;
-    showStep(0, false);
+    if (!restoreDraft()) showStep(0, false);
 }
 
 function handleAgreeChange() {
@@ -193,6 +193,8 @@ function showStep(index, moveFocus) {
         else item.removeAttribute("aria-current");
     });
 
+    if (index <= 2) saveDraft();
+
     if (moveFocus === false) return;
 
     const heading = flowSteps[index].querySelector("h3");
@@ -202,6 +204,7 @@ function showStep(index, moveFocus) {
 
 function startAddFlow() {
     bookFlow.hidden = false;
+    clearDraft();
     resetBookForm();
     showStep(0);
     goToSection("#book-flow");
@@ -365,12 +368,7 @@ function formatStartDate(date) {
     return date ? date : "입력 안 함";
 }
 
-optionNext.addEventListener("click", () => {
-    if (!validateStartDate()) {
-        startDateInput.focus();
-        return;
-    }
-
+function updateSummary() {
     const selectedUnitRadio = document.querySelector('input[name="record-unit"]:checked');
     bookData.unit = selectedUnitRadio ? selectedUnitRadio.value : "page";
     bookData.isReadingNow = isReading.checked;
@@ -380,7 +378,15 @@ optionNext.addEventListener("click", () => {
     summaryStatus.textContent = bookData.isReadingNow ? "읽는 중" : "읽을 예정";
     summaryUnit.textContent = (bookData.unit === "page") ? "페이지" : "퍼센트";
     summaryDate.textContent = formatStartDate(bookData.startDate);
+}
 
+optionNext.addEventListener("click", () => {
+    if (!validateStartDate()) {
+        startDateInput.focus();
+        return;
+    }
+
+    updateSummary();
     showStep(2);
 });
 
@@ -390,6 +396,7 @@ function setSubmitState(loading, message, isError) {
     isSaving = loading;
     bookForm.setAttribute("aria-busy", String(loading));
     finishButton.disabled = loading;
+    draftDiscard.disabled = loading;
     finishButton.textContent = loading ? "담는 중…" : "책 추가 완료";
     submitStatus.textContent = message;
     submitStatus.classList.toggle("is-error", isError === true);
@@ -449,6 +456,7 @@ bookForm.addEventListener("submit", async (event) => {
         return;
     }
 
+    clearDraft();
     renderBookShelf();
     completeMessage.textContent =
         "'" + book.title + "' 책이 아래 내 책장에 담겼습니다. 책장에서 확인하거나 다른 책을 더 추가해 보세요."
@@ -692,6 +700,100 @@ emptyAction.addEventListener("click", (event) => {
     event.preventDefault();
     selectFilter("all");
     document.querySelector('[data-filter="all"]').focus();
+});
+
+const draftKey = "books-add-draft-v1";
+const draftStatus = document.querySelector("#draft-status");
+const draftDiscard = document.querySelector("#draft-discard");
+
+function getDraftValues() {
+    const unitRadio = document.querySelector('input[name="record-unit"]:checked');
+
+    return {
+        title: titleInput.value,
+        unit: unitRadio ? unitRadio.value : "page",
+        isReadingNow: isReading.checked,
+        startDate: startDateInput.value,
+        step: currentStep
+    };
+}
+
+function hasDraftInput(draft) {
+    return Boolean(draft.title || draft.unit !== "page" ||
+        draft.isReadingNow);
+}
+
+function saveDraft() {
+    const draft = getDraftValues();
+    if (!hasDraftInput(draft)) {
+        clearDraft();
+        return;
+    }
+    try {
+        sessionStorage.setItem(draftKey, JSON.stringify(draft));
+        const savedMessage = "작성 내용을 임시 보관했어요.";
+        if (draftStatus.textContent !== savedMessage) {
+            draftStatus.textContent = savedMessage;
+        }
+    } catch {
+        draftStatus.textContent =
+            "작성 내용을 임시 보관하지 못했어요. 새로고침하면 작성 내용이 사라질 수 있어요.";
+    }
+}
+
+bookForm.addEventListener("input", saveDraft);
+bookForm.addEventListener("change", saveDraft);
+
+function readDraft() {
+    try {
+        const draft = JSON.parse(sessionStorage.getItem(draftKey));
+        if (!draft || typeof draft.title !== "string") {
+            return null;
+        }
+        return draft;
+    } catch {
+        return null;
+    }
+}
+
+function restoreDraft() {
+    const draft = readDraft();
+    if (!draft) return false;
+
+    titleInput.value = draft.title.slice(0, 60);
+    updateTitleExperience();
+
+    const unit = ["page", "percent"].includes(draft.unit)
+        ? draft.unit : "page";
+    bookForm.elements.namedItem("record-unit").value = unit;
+    isReading.checked = draft.isReadingNow === true;
+    startDateInput.value = String(draft.startDate || "");
+    syncReadingFields();
+
+    const validStep = Number.isInteger(draft.step)
+        && draft.step >= 0 && draft.step <= 2;
+    const step = validStep && validateTitle() ? draft.step : 0;
+    if (step === 2) updateSummary();
+    showStep(step);
+    draftStatus.textContent =
+        "작성 내용을 불러왔어요. " + (step + 1) + "단계부터 이어서 작성하세요.";
+    draftDiscard.hidden = false;
+    return true;
+}
+
+function clearDraft() {
+    try { sessionStorage.removeItem(draftKey); }
+    catch { /* 저장소를 쓸 수 없는 경우 */ }
+    draftDiscard.hidden = true;
+    draftStatus.textContent = "";
+}
+
+draftDiscard.addEventListener("click", () => {
+    if (isSaving) return;
+    clearDraft();
+    resetBookForm();
+    showStep(0);
+    draftStatus.textContent = "처음부터 입력할 수 있어요.";
 });
 
 renderBookShelf();
