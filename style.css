@@ -748,6 +748,41 @@ input[type="date"] {
   margin-top: 20px;
 }
 
+#detailTitle { padding-right: 48px; overflow-wrap: anywhere; }
+
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover { background-color: var(--card-soft); }
+.dialog-close:focus-visible { outline: 3px solid var(--tan); outline-offset: 2px; }
+
+.detail-notice {
+  margin: 16px 0 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.done-button {
+  width: 100%;
+}
+
 .book-form {
   display: block;
   max-width: none;

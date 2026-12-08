@@ -109,7 +109,7 @@
         role="tabpanel"
         aria-labelledby="tab-reading">
         <h3>읽을 책 관리</h3>
-        <p>읽고 싶은 책을 추가하고 읽는 중인 책의 완독 상태를 변경합니다.</p>
+        <p>읽고 싶은 책을 추가하고 책의 독서 진행 상태를 변경합니다.</p>
       </div>
 
       <div
@@ -315,6 +315,7 @@
     </section>
 
     <dialog id="bookDetailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+      <button id="detailCloseButton" class="dialog-close" type="button" aria-label="책 정보 닫기">×</button>
       <h3 id="detailTitle"></h3>
       <div class="detail-list">
         <fieldset class="detail-status">
@@ -334,9 +335,8 @@
         <div><span>읽기 시작한 날</span><strong id="detailStartDate"></strong></div>
       </div>
       <p id="detailMessage" class="detail-message" role="status" aria-live="polite"></p>
-      <div class="dialog-actions">
-        <button id="detailCloseButton" class="button button-primary" type="button" aria-label="책 정보 닫기">닫기</button>
-      </div>
+      <p id="done-notice" class="detail-notice">추후 기록 기능과 함께 추가할 예정이에요.</p>
+      <button class="button done-button" type="button" disabled aria-describedby="done-notice">다 읽었어요 (준비 중)</button>
     </dialog>
 
     <section id="subscribe" class="content-section subscribe-section">
