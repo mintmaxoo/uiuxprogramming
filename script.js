@@ -52,9 +52,6 @@ subscribeForm.addEventListener("submit", handleSubscribe);
 emailInput.addEventListener("input", handleEmailInput);
 
 const themeButton = document.querySelector("#themeButton");
-const agreeCheck = document.querySelector("#agreeCheck");
-const agreeMessage = document.querySelector("#agreeMessage");
-const startButton = document.querySelector("#startButton");
 
 function handleThemeClick() {
     const isDark = document.body.classList.toggle("dark");
@@ -65,54 +62,11 @@ function handleThemeClick() {
 
 themeButton.addEventListener("click", handleThemeClick);
 
-const agreeArea = document.querySelector("#agree-area");
-const agreedKey = "books-agreed-v1";
-
-function loadAgreed() {
-    try {
-        return localStorage.getItem(agreedKey) === "yes";
-    } catch {
-        return false;
-    }
-}
-
-function saveAgreed() {
-    try {
-        localStorage.setItem(agreedKey, "yes");
-    } catch {
-        // 저장할 수 없으면
-    }
-}
-
-let hasAgreed = loadAgreed();
-
-function applyAgreedState() {
-    agreeArea.hidden = hasAgreed;
-    if (!hasAgreed) return;
-
+// 책 추가 영역은 처음부터 열려 있고, 작성 중이던 초안이 있으면 복구
+function initBookFlow() {
     bookFlow.hidden = false;
     if (!restoreDraft()) showStep(0, false);
 }
-
-function handleAgreeChange() {
-    const agreed = agreeCheck.checked;
-
-    startButton.disabled = !agreed;
-    agreeMessage.textContent = agreed
-        ? "확인이 완료되었습니다. 책 추가를 시작할 수 있습니다."
-        : "이용 방법 확인 후 책 추가를 시작할 수 있습니다.";
-
-    agreeMessage.classList.toggle("is-ready", agreed);
-}
-
-agreeCheck.addEventListener("change", handleAgreeChange);
-
-startButton.addEventListener("click", () => {
-    hasAgreed = true;
-    saveAgreed();
-    agreeArea.hidden = true;
-    startAddFlow();
-});
 
 const tabs = document.querySelectorAll(".tab");
 const panels = document.querySelectorAll(".panel");
@@ -458,7 +412,12 @@ bookForm.addEventListener("submit", async (event) => {
     }
 
     clearDraft();
-    renderBookShelf();
+
+    if (currentFilter !== "all" && currentFilter !== book.status) {
+        selectFilter(book.status);
+    } else {
+        renderBookShelf();
+    }
     completeMessage.textContent =
         "'" + book.title + "' 책이 아래 내 책장에 담겼습니다. 책장에서 확인하거나 다른 책을 더 추가해 보세요."
         + (savedInBrowser ? "" : " (브라우저 저장 공간을 사용할 수 없어 새로고침하면 사라질 수 있어요.)");
@@ -595,17 +554,42 @@ detailStatusRadios.forEach((radio) => {
 
 detailCloseButton.addEventListener("click", () => bookDetailDialog.close());
 
+// 창 바깥 영역을 클릭하면 닫기
+bookDetailDialog.addEventListener("click", (event) => {
+    if (event.target !== bookDetailDialog) return;
+
+    const box = bookDetailDialog.getBoundingClientRect();
+    const outside =
+        event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom;
+
+    if (outside) bookDetailDialog.close();
+});
+
+// 책장의 카드(없으면 선택된 필터)로 초점 이동
+function focusShelf(book) {
+    const cards = [...document.querySelectorAll(".book-card-button")];
+    const target = cards.find((card) => card.book === book) || cards[0]
+        || document.querySelector(".filter-button.is-active");
+    target?.focus({ preventScroll: true });
+}
+
 bookDetailDialog.addEventListener("close", () => {
+    focusShelf(detailBook);
     detailBook = null;
 });
 
-goShelfButton.addEventListener("click", () => goToSection("#book-shelf"));
+goShelfButton.addEventListener("click", () => {
+    goToSection("#book-shelf");
+    focusShelf();
+});
 
 function createBookCard(book) {
     const card = document.createElement("li");
     const cardButton = document.createElement("button");
     cardButton.type = "button";
     cardButton.className = "book-card-button";
+    cardButton.book = book;
     cardButton.setAttribute("aria-label", book.title + ", " + book.status + ". 정보 보기");
 
     const title = createText("span", "book-title", book.title);
@@ -795,10 +779,11 @@ draftDiscard.addEventListener("click", () => {
     resetBookForm();
     showStep(0);
     draftStatus.textContent = "처음부터 입력할 수 있어요.";
+    titleInput.focus();
 });
 
 renderBookShelf();
-applyAgreedState();
+initBookFlow();
 
 const navLinks = document.querySelectorAll(".main-nav a");
 const menuToggle = document.querySelector("#menu-toggle");
@@ -859,8 +844,3 @@ navLinks.forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(false));
 });
 brandLink.addEventListener("click", () => setMenuOpen(false));
-
-if (window.location.hash === "#book-flow" && bookFlow.hidden) {
-    window.history.replaceState(null, "", "#start");
-    document.getElementById("start").scrollIntoView();
-}

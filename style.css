@@ -25,6 +25,8 @@ body {
   font-family: "Noto Sans KR", Arial, sans-serif;
   line-height: 1.6;
   background-color: var(--paper);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 a {
@@ -235,70 +237,6 @@ input:focus {
 
 #start {
   margin-top: 56px;
-}
-
-#agree-area[hidden] { display: none; }
-
-.interaction-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
-.interaction-card {
-  min-width: 0;
-  padding: 40px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background-color: var(--card);
-}
-
-.interaction-card label:not(.agree-row) {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 700;
-}
-
-.interaction-card input[type="text"] {
-  width: 100%;
-  display: block;
-  margin-top: 12px;
-  margin-bottom: 8px;
-  padding: 10px 12px;
-  border: 1px solid #C2B8AD;
-  border-radius: 8px;
-  font: inherit;
-}
-
-.agree-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  width: 100%;
-  margin-bottom: 16px;
-}
-
-.agree-row input {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  margin: 3px 0 0;
-  accent-color: var(--leather);
-}
-
-#agreeMessage {
-  margin: 0 0 24px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background-color: var(--sand);
-  color: var(--ink);
-}
-
-#agreeMessage.is-ready {
-  color: var(--success);
-  background-color: var(--success-bg);
-  font-weight: 600;
 }
 
 .tabs {
@@ -748,41 +686,6 @@ input[type="date"] {
   margin-top: 20px;
 }
 
-#detailTitle { padding-right: 48px; overflow-wrap: anywhere; }
-
-.dialog-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 40px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: var(--ink-soft);
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.dialog-close:hover { background-color: var(--card-soft); }
-.dialog-close:focus-visible { outline: 3px solid var(--tan); outline-offset: 2px; }
-
-.detail-notice {
-  margin: 16px 0 8px;
-  color: var(--ink-soft);
-  font-size: 14px;
-  text-align: center;
-}
-
-.done-button {
-  width: 100%;
-}
-
 .book-form {
   display: block;
   max-width: none;
@@ -1047,23 +950,83 @@ html {
   font-weight: 600;
 }
 
-.interaction-card h2 {
-  margin: 0 0 24px;
-}
-
 .book-flow h2,
 .book-flow .step h3,
-.interaction-card h2,
 .empty-state h3,
-.agree-row,
 .book-flow label,
 .book-flow legend,
-.book-flow p,
-#agreeMessage {
+.book-flow p {
   word-break: keep-all;
 }
 
 .filter-result:empty { margin: 0; }
+
+#detailTitle { padding-right: 48px; overflow-wrap: anywhere; }
+
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover { background-color: var(--card-soft); }
+.dialog-close:focus-visible { outline: 3px solid var(--tan); outline-offset: 2px; }
+
+.detail-notice {
+  margin: 16px 0 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.done-button {
+  width: 100%;
+}
+
+body.dark .detail-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.prototype-note {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.intro-cta {
+  display: inline-block;
+  margin-top: 16px;
+  text-decoration: none;
+}
+
+.prototype-note { margin-top: 16px; word-break: keep-all; }
+.intro-cta { margin-top: 20px; }
+
+.steps-list { line-height: 1.7; word-break: keep-all; }
+.steps-list li { padding-left: 6px; }
+.steps-list li:not(:last-child) { padding-bottom: 14px; }
+.steps-list li::marker { color: var(--tan); font-weight: 700; }
+
+.sidebar-cta {
+  gap: 6px;
+}
+
+#start {
+  margin-top: 0;
+}
 
 body.dark {
   color-scheme: dark;
@@ -1177,7 +1140,6 @@ body.dark .field.is-valid input {
   }
 
   .book-flow,
-  .interaction-card,
   .content-section {
     padding: 32px;
   }
@@ -1287,6 +1249,19 @@ body.dark .field.is-valid input {
 
   .book-cards { grid-template-columns: 1fr; }
   .draft-notice { flex-wrap: wrap; }
+
+  .page-intro {
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+  }
+
+  .header-description {
+    margin-bottom: 40px;
+    word-break: keep-all;
+  }
+
+  #about { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

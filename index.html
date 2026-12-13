@@ -59,6 +59,8 @@
         <div class="about-text">
           <h3>편안한 병행독서 기록 도우미</h3>
           <p>그날그날의 흩어진 기록을 한 곳에서 모아 볼 수 있습니다.</p>
+          <a class="button button-primary intro-cta" href="#start"><span aria-hidden="true">＋</span> 새 책 추가하기</a>
+          <p class="prototype-note"><strong>프로토타입 안내</strong> · 지금은 책 추가와 진행 상태 변경만 할 수 있어요.</p>
         </div>
         <img class="service-image" src="./assets/images/service.png"
           alt="여러 책의 메모를 시간의 흐름대로 기록하는 화면과 책별로 분류되는 서비스의 개요 이미지">
@@ -143,24 +145,7 @@
     </section>
 
     <section id="start">
-
-      <div id="agree-area" class="interaction-grid">
-        <article class="interaction-card">
-          <h2>이용 시작 안내</h2>
-          <label class="agree-row" for="agreeCheck">
-            <input id="agreeCheck" type="checkbox">
-            서비스 이용 방법을 확인했습니다.
-          </label>
-          <p id="agreeMessage" aria-live="polite">
-            이용 방법 확인 후 책 추가를 시작할 수 있습니다.
-          </p>
-          <button id="startButton" class="button button-primary" type="button" disabled>
-            책 추가 시작하기
-          </button>
-        </article>
-      </div>
-
-      <section id="book-flow" class="book-flow" hidden>
+      <section id="book-flow" class="book-flow">
         <h2>책 추가하기</h2>
         <ol class="progress" aria-label="책 추가 진행 단계">
           <li class="progress_item">
